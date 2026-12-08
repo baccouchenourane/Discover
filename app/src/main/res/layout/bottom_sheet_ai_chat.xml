@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet"
+    android:orientation="vertical"
+    android:paddingHorizontal="18dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="16dp">
+
+    <!-- En-tête du mini-chat IA -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_circle_lavender_border">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/ai_chat_title"
+                android:src="@drawable/ic_auto_awesome"
+                app:tint="@color/discover_lavender_light" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_sans"
+                android:text="@string/detail_ask_ai_button"
+                android:textColor="@color/discover_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/chatEpisodeTitleText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/plus_jakarta_sans"
+                android:maxLines="1"
+                android:textColor="@color/discover_lavender_light"
+                android:textSize="12sp"
+                tools:text="Pourquoi notre cerveau nous joue des tours ?" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/chatClearButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/ai_chat_clear"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_delete_sweep"
+            android:visibility="gone"
+            app:tint="@color/discover_text_muted"
+            tools:visibility="visible" />
+
+        <ImageButton
+            android:id="@+id/chatCloseButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/action_close"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_close"
+            app:tint="@color/discover_text_primary" />
+    </LinearLayout>
+
+    <!-- Suggestions rapides contextuelles -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/chatSuggestionsRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:clipToPadding="false"
+        android:paddingVertical="4dp" />
+
+    <!-- Carte d'accueil avant le premier message -->
+    <LinearLayout
+        android:id="@+id/chatEmptyCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_item_container_12"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:text="Posez une question sur cet épisode"
+            android:textColor="@color/discover_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/chatEmptyDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:textColor="@color/discover_text_secondary"
+            android:textSize="14sp"
+            tools:text="L'assistant s'appuie sur la narration et les visuels de l'épisode pour vous répondre simplement." />
+    </LinearLayout>
+
+    <!-- Liste des messages échangés -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/chatMessagesRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingVertical="4dp"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- Bannière d'erreur avec bouton Réessayer -->
+    <LinearLayout
+        android:id="@+id/chatErrorBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_error_banner"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/chatErrorText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:textColor="@color/discover_text_primary"
+            android:textSize="12sp"
+            tools:text="Connexion réseau indisponible. Vérifiez votre accès Internet puis réessayez." />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/chatRetryButton"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/action_retry"
+            android:textAllCaps="false"
+            android:textColor="@color/discover_lavender"
+            app:icon="@drawable/ic_refresh"
+            app:iconTint="@color/discover_lavender" />
+    </LinearLayout>
+
+    <!-- Barre de saisie de la question -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/chatInputLayout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:boxBackgroundColor="@color/discover_surface_container"
+            app:boxCornerRadiusBottomEnd="18dp"
+            app:boxCornerRadiusBottomStart="18dp"
+            app:boxCornerRadiusTopEnd="18dp"
+            app:boxCornerRadiusTopStart="18dp"
+            app:boxStrokeColor="@color/text_input_stroke_color"
+            app:errorEnabled="true"
+            app:hintEnabled="false">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/chatInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_sans"
+                android:hint="@string/ai_chat_hint"
+                android:imeOptions="actionSend"
+                android:inputType="text"
+                android:maxLines="2"
+                android:textColor="@color/discover_text_primary"
+                android:textColorHint="@color/discover_text_muted"
+                android:textSize="14sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <ImageButton
+            android:id="@+id/chatSendButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_circle_surface_border"
+            android:contentDescription="@string/ai_chat_send"
+            android:padding="13dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_send"
+            app:tint="@color/discover_text_muted" />
+    </LinearLayout>
+
+</LinearLayout>

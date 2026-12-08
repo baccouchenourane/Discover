@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/authScreenRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/discover_background">
+
+    <!-- Halo lavande atmosphérique en haut de l'écran -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:background="@drawable/bg_auth_halo" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/authScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="28dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <!-- Icône circulaire DISCOVER -->
+                <FrameLayout
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/bg_circle_lavender_border">
+
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/ic_headphones"
+                        app:tint="@color/discover_lavender_light" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:letterSpacing="0.12"
+                    android:text="@string/app_name"
+                    android:textAppearance="@style/TextAppearance.Discover.Display"
+                    android:textColor="@color/discover_text_primary"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:letterSpacing="0.04"
+                    android:text="@string/app_slogan"
+                    android:textColor="@color/discover_lavender_light"
+                    android:textSize="14sp" />
+
+                <!-- Carte principale d'authentification -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:background="@drawable/bg_card_surface_border"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- Sélecteur de mode en pilule (Se connecter / Créer un compte) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_surface_border"
+                        android:orientation="horizontal"
+                        android:padding="4dp">
+
+                        <TextView
+                            android:id="@+id/authModeLoginTab"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_lavender"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:text="@string/auth_mode_login"
+                            android:textColor="@color/discover_background"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/authModeRegisterTab"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:text="@string/auth_mode_register"
+                            android:textColor="@color/discover_text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/authTitleText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:text="@string/auth_title_login"
+                        android:textAppearance="@style/TextAppearance.Discover.Headline"
+                        android:textColor="@color/discover_text_primary"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:id="@+id/authSubtitleText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/plus_jakarta_sans"
+                        android:text="@string/auth_subtitle_login"
+                        android:textColor="@color/discover_text_secondary"
+                        android:textSize="13sp" />
+
+                    <!-- Champ Nom d'utilisateur -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/authUsernameInputLayout"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:hint="@string/auth_username_label"
+                        app:boxBackgroundColor="@color/discover_surface_container"
+                        app:boxCornerRadiusBottomEnd="16dp"
+                        app:boxCornerRadiusBottomStart="16dp"
+                        app:boxCornerRadiusTopEnd="16dp"
+                        app:boxCornerRadiusTopStart="16dp"
+                        app:boxStrokeColor="@color/text_input_stroke_color"
+                        app:boxStrokeErrorColor="@color/discover_error"
+                        app:errorEnabled="true"
+                        app:errorTextColor="@color/discover_error"
+                        app:hintTextColor="@color/discover_lavender_light"
+                        app:startIconDrawable="@drawable/ic_nav_person"
+                        app:startIconTint="@color/discover_lavender_light">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/authUsernameEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:hint="@string/auth_username_hint"
+                            android:imeOptions="actionNext"
+                            android:inputType="text"
+                            android:maxLines="1"
+                            android:textColor="@color/discover_text_primary"
+                            android:textColorHint="@color/discover_text_muted" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Champ Mot de passe -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/authPasswordInputLayout"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:hint="@string/auth_password_label"
+                        app:boxBackgroundColor="@color/discover_surface_container"
+                        app:boxCornerRadiusBottomEnd="16dp"
+                        app:boxCornerRadiusBottomStart="16dp"
+                        app:boxCornerRadiusTopEnd="16dp"
+                        app:boxCornerRadiusTopStart="16dp"
+                        app:boxStrokeColor="@color/text_input_stroke_color"
+                        app:boxStrokeErrorColor="@color/discover_error"
+                        app:endIconMode="password_toggle"
+                        app:endIconTint="@color/discover_text_secondary"
+                        app:errorEnabled="true"
+                        app:errorTextColor="@color/discover_error"
+                        app:hintTextColor="@color/discover_lavender_light"
+                        app:startIconDrawable="@drawable/ic_lock"
+                        app:startIconTint="@color/discover_lavender_light">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/authPasswordEditText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:hint="@string/auth_password_hint"
+                            android:imeOptions="actionDone"
+                            android:inputType="textPassword"
+                            android:maxLines="1"
+                            android:textColor="@color/discover_text_primary"
+                            android:textColorHint="@color/discover_text_muted" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Bannière d'erreur générale -->
+                    <LinearLayout
+                        android:id="@+id/authErrorBanner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_error_banner"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_error_outline"
+                            app:tint="@color/discover_error" />
+
+                        <TextView
+                            android:id="@+id/authGeneralErrorText"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:textColor="@color/discover_text_primary"
+                            android:textSize="12sp"
+                            tools:text="Erreur d'authentification" />
+                    </LinearLayout>
+
+                    <!-- Bouton principal Se connecter / Créer mon compte -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="16dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/authSubmitButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:text="@string/auth_submit_login"
+                            android:textAllCaps="false"
+                            android:textColor="@color/discover_background"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="@color/discover_lavender"
+                            app:cornerRadius="26dp" />
+
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/authProgressBar"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:indeterminate="true"
+                            android:visibility="gone"
+                            app:indicatorColor="@color/discover_background"
+                            app:indicatorSize="24dp"
+                            app:trackThickness="3dp" />
+                    </FrameLayout>
+
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/authSwitchModeButton"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:text="@string/auth_switch_to_register"
+                    android:textAllCaps="false"
+                    android:textColor="@color/discover_lavender_light"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:gravity="center"
+                    android:text="@string/auth_security_note"
+                    android:textColor="@color/discover_text_muted"
+                    android:textSize="11sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</FrameLayout>

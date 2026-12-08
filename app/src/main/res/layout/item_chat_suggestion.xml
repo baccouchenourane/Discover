@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/chatSuggestionText"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="8dp"
+    android:background="@drawable/bg_pill_surface_border"
+    android:clickable="true"
+    android:focusable="true"
+    android:fontFamily="@font/plus_jakarta_sans"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="8dp"
+    android:textColor="@color/discover_lavender_light"
+    android:textSize="12sp"
+    android:textStyle="bold"
+    tools:text="Explique-moi l'effet McGurk simplement" />

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="5dp">
+
+    <LinearLayout
+        android:id="@+id/chatBubbleContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:background="@drawable/bg_chat_bubble_ai"
+        android:orientation="vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp">
+
+        <TextView
+            android:id="@+id/chatMessageText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:lineSpacingExtra="3dp"
+            android:maxWidth="300dp"
+            android:textColor="@color/discover_text_primary"
+            android:textSize="14sp"
+            tools:text="L'effet McGurk montre que notre vision modifie la perception auditive d'un phonème." />
+
+        <LinearLayout
+            android:id="@+id/chatStreamingIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:indeterminate="true"
+                app:indicatorColor="@color/discover_lavender"
+                app:indicatorSize="14dp"
+                app:trackThickness="2dp" />
+
+            <TextView
+                android:id="@+id/chatStreamingLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/plus_jakarta_sans"
+                android:textColor="@color/discover_lavender_light"
+                android:textSize="12sp"
+                tools:text="Réflexion en cours..." />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

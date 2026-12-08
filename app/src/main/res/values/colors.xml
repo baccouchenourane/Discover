@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette sombre nocturne DISCOVER (bleu nuit, lavande et accent doré subtil) -->
+    <color name="discover_background">#FF090D16</color>
+    <color name="discover_surface">#FF111726</color>
+    <color name="discover_surface_container">#FF182033</color>
+    <color name="discover_border">#FF232D44</color>
+    <color name="discover_border_light">#FF2E3B59</color>
+
+    <!-- Couleurs d'accentuation (violet lavande principal + doré pour les badges/mises en valeur) -->
+    <color name="discover_lavender">#FF8B7CF8</color>
+    <color name="discover_lavender_light">#FFB8AEFF</color>
+    <color name="discover_lavender_container">#FF262148</color>
+    <color name="discover_lavender_muted">#338B7CF8</color>
+    <color name="discover_gold">#FFF5C451</color>
+    <color name="discover_gold_container">#33F5C451</color>
+
+    <!-- Hiérarchie de textes accessibles (contraste >= 4.5:1) -->
+    <color name="discover_text_primary">#FFF6F8FC</color>
+    <color name="discover_text_secondary">#FFA0ADC4</color>
+    <color name="discover_text_muted">#FF8190A8</color>
+
+    <!-- États d'erreur et de validation -->
+    <color name="discover_error">#FFFF6B6B</color>
+    <color name="discover_error_container">#33FF6B6B</color>
+    <color name="discover_overlay_dark">#D9090D16</color>
+    <color name="discover_transparent">#00000000</color>
+</resources>

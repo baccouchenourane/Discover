@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Style de l'indicateur actif lavande dans la barre de navigation inférieure -->
+    <style name="Widget.Discover.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/discover_lavender</item>
+    </style>
+
+    <!-- Apparence arrondie 10dp pour les vignettes du mini-lecteur et listes -->
+    <style name="ShapeAppearance.Discover.Rounded10" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
+    <!-- Apparence arrondie 16dp pour les pochettes et cartes -->
+    <style name="ShapeAppearance.Discover.Rounded16" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <!-- Apparence circulaire pour avatars et miniatures -->
+    <style name="ShapeAppearance.Discover.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+</resources>

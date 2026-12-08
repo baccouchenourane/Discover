@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/discover_background">
+
+    <!-- État de chargement -->
+    <FrameLayout
+        android:id="@+id/detailLoadingView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:text="Chargement de l'épisode..."
+            android:textColor="@color/discover_text_secondary"
+            android:textSize="14sp" />
+    </FrameLayout>
+
+    <!-- Contenu principal de la fiche épisode -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/detailScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="120dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Vignette héroïque 16:10 avec dégradé et actions supérieures -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/detailHeroCoverImage"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:contentDescription="@string/app_name"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintDimensionRatio="16:10"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:src="@drawable/cover_nasa_voyager" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/bg_gradient_card_bottom"
+                    app:layout_constraintBottom_toBottomOf="@id/detailHeroCoverImage"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/detailHeroCoverImage" />
+
+                <ImageButton
+                    android:id="@+id/detailBackButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="14dp"
+                    android:background="@drawable/bg_circle_dark_border"
+                    android:contentDescription="@string/action_close"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_arrow_back"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="@color/discover_text_primary" />
+
+                <ImageButton
+                    android:id="@+id/detailFavoriteButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="14dp"
+                    android:background="@drawable/bg_circle_dark_border"
+                    android:contentDescription="@string/library_tab_favorites"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_bookmark_border"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="@color/discover_text_primary" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Métadonnées et description -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:chipSpacingHorizontal="8dp"
+                    app:chipSpacingVertical="8dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_tag_lavender"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp">
+
+                        <ImageView
+                            android:id="@+id/detailCategoryRocket"
+                            android:layout_width="13dp"
+                            android:layout_height="13dp"
+                            android:layout_marginEnd="5dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_rocket_launch"
+                            android:visibility="gone"
+                            app:tint="@color/discover_lavender_light"
+                            tools:visibility="visible" />
+
+                        <TextView
+                            android:id="@+id/detailCategoryText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:textColor="@color/discover_lavender_light"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            tools:text="NASA" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/detailLevelText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_tag_border"
+                        android:fontFamily="@font/plus_jakarta_sans"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="@color/discover_text_secondary"
+                        android:textSize="12sp"
+                        tools:text="Découverte" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingVertical="4dp">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_schedule"
+                            app:tint="@color/discover_text_muted" />
+
+                        <TextView
+                            android:id="@+id/detailDurationText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:textColor="@color/discover_text_muted"
+                            android:textSize="12sp"
+                            tools:text="34 min" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingVertical="4dp">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_collections"
+                            app:tint="@color/discover_lavender_light" />
+
+                        <TextView
+                            android:id="@+id/detailVisualCountText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/plus_jakarta_sans"
+                            android:textColor="@color/discover_lavender_light"
+                            android:textSize="12sp"
+                            tools:text="9 visuels" />
+                    </LinearLayout>
+                </com.google.android.material.chip.ChipGroup>
+
+                <TextView
+                    android:id="@+id/detailTitleText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:textAppearance="@style/TextAppearance.Discover.Display"
+                    android:textColor="@color/discover_text_primary"
+                    android:textSize="28sp"
+                    tools:text="Voyager 1 : à un jour-lumière de la Terre" />
+
+                <TextView
+                    android:id="@+id/detailDescriptionText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:lineSpacingExtra="3dp"
+                    android:textColor="@color/discover_text_secondary"
+                    android:textSize="14sp"
+                    tools:text="Découvrez l'odyssée des sondes Voyager aux confins de l'espace interstellaire." />
+
+                <TextView
+                    android:id="@+id/detailSourceText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:textColor="@color/discover_lavender_light"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:text="Source : NASA Curious Universe"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/detailTagsChipGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:chipSpacingHorizontal="6dp"
+                    app:chipSpacingVertical="6dp" />
+
+                <!-- Boutons d'action principaux -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/detailPlayButton"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1.3"
+                        android:fontFamily="@font/plus_jakarta_sans"
+                        android:text="@string/detail_listen_button"
+                        android:textAllCaps="false"
+                        android:textColor="@color/discover_background"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/discover_lavender"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_play_arrow"
+                        app:iconTint="@color/discover_background" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/detailGalleryButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/plus_jakarta_sans"
+                        android:text="@string/detail_gallery_button"
+                        android:textAllCaps="false"
+                        android:textColor="@color/discover_lavender_light"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_collections"
+                        app:iconTint="@color/discover_lavender_light"
+                        app:strokeColor="@color/discover_border" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/detailAskAiButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:text="Demander à l'IA sur cet épisode"
+                    android:textAllCaps="false"
+                    android:textColor="@color/discover_lavender_light"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/discover_lavender_container"
+                    app:cornerRadius="16dp"
+                    app:icon="@drawable/ic_auto_awesome"
+                    app:iconTint="@color/discover_lavender_light"
+                    app:strokeColor="@color/discover_lavender" />
+
+                <!-- En-tête chronologie des visuels -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Visuels synchronisés"
+                        android:textAppearance="@style/TextAppearance.Discover.Headline"
+                        android:textColor="@color/discover_text_primary"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:id="@+id/detailSeeAllVisualsButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:fontFamily="@font/plus_jakarta_sans"
+                        android:paddingHorizontal="6dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="@color/discover_lavender_light"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:text="Voir tout (9) &gt;" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/detailTimelineRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</FrameLayout>

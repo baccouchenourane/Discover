@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Thème sombre principal Material 3 pour l'application DISCOVER -->
+    <style name="Theme.Discover" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/discover_lavender</item>
+        <item name="colorOnPrimary">@color/discover_background</item>
+        <item name="colorPrimaryContainer">@color/discover_lavender_container</item>
+        <item name="colorOnPrimaryContainer">@color/discover_lavender_light</item>
+
+        <item name="colorSecondary">@color/discover_gold</item>
+        <item name="colorOnSecondary">@color/discover_background</item>
+        <item name="colorSecondaryContainer">@color/discover_surface_container</item>
+        <item name="colorOnSecondaryContainer">@color/discover_text_primary</item>
+
+        <item name="colorTertiary">@color/discover_lavender_light</item>
+        <item name="colorOnTertiary">@color/discover_background</item>
+
+        <item name="android:colorBackground">@color/discover_background</item>
+        <item name="colorSurface">@color/discover_surface</item>
+        <item name="colorOnSurface">@color/discover_text_primary</item>
+        <item name="colorSurfaceVariant">@color/discover_surface_container</item>
+        <item name="colorOnSurfaceVariant">@color/discover_text_secondary</item>
+        <item name="colorOutline">@color/discover_border</item>
+        <item name="colorOutlineVariant">@color/discover_border_light</item>
+        <item name="colorError">@color/discover_error</item>
+        <item name="colorOnError">@color/discover_background</item>
+        <item name="colorErrorContainer">@color/discover_error_container</item>
+        <item name="colorOnErrorContainer">@color/discover_text_primary</item>
+
+        <item name="android:windowBackground">@color/discover_background</item>
+        <item name="android:statusBarColor">@color/discover_background</item>
+        <item name="android:navigationBarColor">@color/discover_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+    </style>
+
+    <!-- Style typographique Playfair Display pour les grands titres éditoriaux -->
+    <style name="TextAppearance.Discover.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/playfair_display</item>
+        <item name="fontFamily">@font/playfair_display</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/discover_text_primary</item>
+    </style>
+
+    <!-- Style typographique Playfair Display pour les titres de sections et cartes -->
+    <style name="TextAppearance.Discover.Headline" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/playfair_display</item>
+        <item name="fontFamily">@font/playfair_display</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/discover_text_primary</item>
+    </style>
+
+    <!-- Style typographique Plus Jakarta Sans pour le corps de texte -->
+    <style name="TextAppearance.Discover.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/discover_text_secondary</item>
+    </style>
+
+    <!-- Style de dialogue sombre personnalisé DISCOVER -->
+    <style name="ThemeOverlay.Discover.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/discover_surface</item>
+        <item name="colorOnSurface">@color/discover_text_primary</item>
+        <item name="colorPrimary">@color/discover_lavender</item>
+    </style>
+
+</resources>

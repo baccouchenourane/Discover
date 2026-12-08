@@ -1,0 +1,71 @@
+# Catalogue des versions pour DISCOVER (version pure Java + XML)
+[versions]
+agp = "9.1.1"
+core = "1.15.0"
+appcompat = "1.7.0"
+material = "1.12.0"
+activity = "1.10.1"
+fragment = "1.8.6"
+constraintlayout = "2.2.1"
+recyclerview = "1.4.0"
+cardview = "1.0.0"
+viewpager2 = "1.1.0"
+lifecycle = "2.8.7"
+room = "2.7.0"
+glide = "4.16.0"
+palette = "1.0.0"
+firebaseBom = "34.17.0"
+googleServices = "4.5.0"
+guava = "33.3.1-android"
+reactiveStreams = "1.0.4"
+junit = "4.13.2"
+androidxJunit = "1.3.0"
+espressoCore = "3.7.0"
+testCore = "1.6.1"
+testRunner = "1.6.2"
+robolectric = "4.16.1"
+
+[libraries]
+# Noyau AndroidX & Interface XML / Material Components
+androidx-core = { group = "androidx.core", name = "core", version.ref = "core" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+google-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+androidx-fragment = { group = "androidx.fragment", name = "fragment", version.ref = "fragment" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
+androidx-cardview = { group = "androidx.cardview", name = "cardview", version.ref = "cardview" }
+androidx-viewpager2 = { group = "androidx.viewpager2", name = "viewpager2", version.ref = "viewpager2" }
+
+# Architecture MVVM (ViewModel + LiveData)
+androidx-lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "lifecycle" }
+androidx-lifecycle-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata", version.ref = "lifecycle" }
+androidx-lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime", version.ref = "lifecycle" }
+
+# Persistance SQLite via Room (Java annotationProcessor)
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+
+# Images (Glide) & Extraction de palette dynamique
+glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
+androidx-palette = { group = "androidx.palette", name = "palette", version.ref = "palette" }
+
+# Firebase AI Logic (API Java via ListenableFuture / Publisher) & App Check
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-ai = { group = "com.google.firebase", name = "firebase-ai" }
+firebase-appcheck-recaptcha = { group = "com.google.firebase", name = "firebase-appcheck-recaptcha" }
+firebase-appcheck-debug = { group = "com.google.firebase", name = "firebase-appcheck-debug" }
+guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
+reactive-streams = { group = "org.reactivestreams", name = "reactive-streams", version.ref = "reactiveStreams" }
+
+# Tests unitaires & Robolectric
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxJunit" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx-test-core = { group = "androidx.test", name = "core", version.ref = "testCore" }
+androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "testRunner" }
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }

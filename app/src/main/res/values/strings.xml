@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Identité de l'application -->
+    <string name="app_name">DISCOVER</string>
+    <string name="app_slogan">Écoute • Vois • Apprends</string>
+    <string name="app_subtitle">Explorer • Apprendre • Grandir</string>
+
+    <!-- Navigation inférieure -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_catalog">Explorer</string>
+    <string name="nav_collection">Ma bibliothèque</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Authentification locale -->
+    <string name="auth_mode_login">Se connecter</string>
+    <string name="auth_mode_register">Créer un compte</string>
+    <string name="auth_title_login">Ravi de vous retrouver</string>
+    <string name="auth_title_register">Bienvenue sur DISCOVER</string>
+    <string name="auth_subtitle_login">Connectez-vous pour accéder à vos podcasts documentés.</string>
+    <string name="auth_subtitle_register">Créez votre profil local pour retrouver vos écoutes, favoris et thèmes.</string>
+    <string name="auth_username_label">Nom d\'utilisateur</string>
+    <string name="auth_username_hint">Ex. nourane</string>
+    <string name="auth_password_label">Mot de passe</string>
+    <string name="auth_password_hint">Au moins 6 caractères</string>
+    <string name="auth_submit_login">Se connecter</string>
+    <string name="auth_submit_register">Créer mon compte</string>
+    <string name="auth_switch_to_register">Nouveau sur DISCOVER ? Créer un compte</string>
+    <string name="auth_switch_to_login">Déjà un compte ? Se connecter</string>
+    <string name="auth_security_note">Session locale sécurisée • Hachage PBKDF2-SHA256</string>
+    <string name="auth_toggle_password_show">Afficher le mot de passe</string>
+    <string name="auth_toggle_password_hide">Masquer le mot de passe</string>
+
+    <!-- Accueil & Explorer -->
+    <string name="home_greeting_format">Bonjour %1$s 👋</string>
+    <string name="home_welcome_question">Prête à explorer de nouveaux horizons ?</string>
+    <string name="home_search_hint">Rechercher un sujet, une époque...</string>
+    <string name="home_resume_title">Reprendre la lecture</string>
+    <string name="home_resume_action">Continuer</string>
+    <string name="home_recommended_title">Recommandé pour vous</string>
+    <string name="home_see_all">Voir tout &gt;</string>
+    <string name="home_badge_top_pick">#1 Pour vous</string>
+    <string name="home_popular_categories">Catégories populaires</string>
+    <string name="home_empty_title">Aucun épisode trouvé</string>
+    <string name="home_empty_subtitle">Modifiez vos filtres ou termes de recherche.</string>
+    <string name="catalog_title">Explorer le catalogue</string>
+    <string name="catalog_empty_title">Aucun récit ne correspond à votre recherche</string>
+    <string name="catalog_empty_subtitle">Essayez un autre mot-clé ou réinitialisez la catégorie.</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Enregistrer</string>
+
+    <!-- Fiche d'épisode, Galerie & Lecteur -->
+    <string name="detail_listen_button">Écouter l\'épisode</string>
+    <string name="detail_gallery_button">Galerie</string>
+    <string name="detail_ask_ai_button">Demander à l\'IA</string>
+    <string name="detail_timeline_title">Chronologie des visuels</string>
+    <string name="gallery_title">Galerie visuelle</string>
+    <string name="gallery_jump_to_moment">Aller à ce moment</string>
+    <string name="player_immersion_enter">Mode immersion</string>
+    <string name="player_immersion_exit">Quitter l\'immersion</string>
+    <string name="player_tts_label">TTS</string>
+    <string name="player_karaoke_label">Sous-titres synchronisés</string>
+    <string name="player_ask_ai">Demander à l\'IA</string>
+
+    <!-- Assistant IA -->
+    <string name="ai_chat_title">Assistant IA de l\'épisode</string>
+    <string name="ai_chat_hint">Posez une question sur cet épisode…</string>
+    <string name="ai_chat_send">Envoyer</string>
+    <string name="ai_chat_clear">Effacer</string>
+    <string name="ai_chat_loading">L\'assistant analyse l\'épisode…</string>
+
+    <!-- Bibliothèque & Profil -->
+    <string name="library_title">Ma bibliothèque</string>
+    <string name="library_tab_favorites">Favoris</string>
+    <string name="library_tab_history">Historique</string>
+    <string name="library_empty_favorites">Aucun épisode favori pour le moment.</string>
+    <string name="library_empty_history">Votre historique d\'écoute apparaîtra ici.</string>
+    <string name="profile_stats_listened">Épisodes écoutés</string>
+    <string name="profile_stats_badges">Badges obtenus</string>
+    <string name="profile_stats_favorites">Favoris</string>
+    <string name="profile_preferences_title">Mes préférences</string>
+    <string name="profile_preferences_subtitle">Touchez vos thèmes favoris pour personnaliser les recommandations IA</string>
+    <string name="profile_menu_settings">Paramètres</string>
+    <string name="profile_menu_help">Aide &amp; FAQ</string>
+    <string name="profile_menu_about">À propos de DISCOVER</string>
+    <string name="profile_logout">Se déconnecter</string>
+    <string name="profile_edit_title">Modifier le profil</string>
+    <string name="about_university_credit">Projet individuel universitaire : Baccouche Nourane TP6\nVersion 1.0</string>
+</resources>

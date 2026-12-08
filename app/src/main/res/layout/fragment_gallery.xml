@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/discover_background"
+    android:orientation="vertical">
+
+    <!-- En-tête de la galerie exploratoire -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="14dp">
+
+        <ImageButton
+            android:id="@+id/galleryBackButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_circle_surface_border"
+            android:contentDescription="@string/action_close"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/discover_text_primary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Galerie exploratoire"
+                android:textAppearance="@style/TextAppearance.Discover.Headline"
+                android:textColor="@color/discover_text_primary"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/galleryEpisodeTitleText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/plus_jakarta_sans"
+                android:maxLines="1"
+                android:textColor="@color/discover_lavender_light"
+                android:textSize="12sp"
+                tools:text="Voyager 1 : à un jour-lumière de la Terre" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/galleryCountBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_tag_border"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp"
+            android:textColor="@color/discover_lavender_light"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="9 res." />
+    </LinearLayout>
+
+    <!-- Filtres par type de ressource (Tous, Illustration, Document, Image) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/galleryFilterRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp" />
+
+    <!-- État vide filtré -->
+    <LinearLayout
+        android:id="@+id/galleryEmptyState"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_collections"
+            app:tint="@color/discover_text_muted" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:gravity="center"
+            android:text="Aucun visuel dans cette catégorie."
+            android:textColor="@color/discover_text_secondary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- Mosaïque Pinterest à 2 colonnes -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/galleryMosaicRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingHorizontal="10dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="120dp" />
+
+</LinearLayout>

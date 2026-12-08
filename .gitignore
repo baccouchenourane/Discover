@@ -1,0 +1,32 @@
+# Gradle & Build
+.gradle/
+build/
+*/build/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+.build-outputs/
+
+# Local & IDE
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+
+# Android packages & Signing
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+debug.keystore
+
+# Secrets & Firebase
+.env
+*.env
+google-services.json
+app/google-services.json
+
+# AI Studio metadata (workspace only)
+.aistudio/
